@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chibuikem Bielonwu Michael | Excel &amp; Business Intelligence Data Analyst</title>
+  <meta name="description" content="Portfolio of Chibuikem Bielonwu Michael — Data Analyst & Economics Lead specializing in Excel, Power Query, Power Pivot, DAX, Star Schema modeling, and interactive dashboards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-light: #e0f2fe;
+      --accent: #0d9488;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600 !important;
+      transition: background 0.15s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .pill-primary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #bae6fd;
+    }
+
+    /* Project Cards */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 42px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .project-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    /* KPI Strip inside Project */
+    .project-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .pkpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .pkpi strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .pkpi span {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    /* Image Gallery */
+    .media-grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .media-grid-1 {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 28px;
+    }
+
+    .media-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .media-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      min-height: 230px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    }
+
+    .media-fallback code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: #ffffff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      color: var(--primary-dark);
+    }
+
+    .media-caption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    /* Case Study Details */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-bottom: 26px;
+    }
+
+    .case-block h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .case-block p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .case-block ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .case-block li {
+      margin-bottom: 9px;
+    }
+
+    .case-block li strong {
+      color: var(--text);
+    }
+
+    .project-footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .file-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-copy p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .about-copy p:first-child {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .credentials-list {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cred-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .cred-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-banner {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-banner h2 {
+      color: #ffffff;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 10px;
+    }
+
+    .contact-banner p {
+      color: #bae6fd;
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 280px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .contact-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-btn span.tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.86rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 84vh;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #ffffff;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-close {
+      background: #ffffff;
+      color: var(--text);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .skills-grid,
+      .case-grid,
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .media-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .project-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card,
+      .about-card,
+      .contact-banner {
+        padding: 24px 20px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        Chibuikem Bielonwu Michael
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="status-badge">
+        <span class="status-pulse"></span>
+        Data Analyst &amp; Economic Lead · Available for Projects
+      </div>
+      <h1>Hi, I'm Chibuikem Bielonwu Michael. <span>I turn messy data into clear business decisions.</span></h1>
+      <p class="hero-lead">
+        I build automated Excel pipelines, relational Star Schema data models, and interactive executive dashboards. I am an Economics student, economic lead and data analyst at a startup, and a freelance analyst.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Case Studies &darr;</a>
+        <a href="#contact" class="btn btn-outline">Work With Me</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-value">1.62M+ Rows</div>
+          <div class="metric-label">Multi-file Power Query &amp; Power Pivot models</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">$51.34B+</div>
+          <div class="metric-label">Transaction volume analyzed across case studies</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">4.77 / 5.00</div>
+          <div class="metric-label">B.Sc. Economics CGPA · Anchor University Lagos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Technical Toolkit</span>
+        <h2>Skills &amp; Analytical Stack</h2>
+        <p>End-to-end spreadsheet engineering, relational data modeling, econometric testing, and executive reporting.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Data Prep &amp; ETL</h3>
+          <div class="pill-list">
+            <span class="pill pill-primary">Power Query (M)</span>
+            <span class="pill">Multi-File Ingestion</span>
+            <span class="pill">Data Cleaning</span>
+            <span class="pill">Data Validation</span>
+            <span class="pill">Audit &amp; Quality Logs</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Modeling &amp; Analysis</h3>
+          <div class="pill-list">
+            <span class="pill pill-primary">Power Pivot &amp; DAX</span>
+            <span class="pill pill-primary">Star Schema Modeling</span>
+            <span class="pill">PivotTables</span>
+            <span class="pill">XLOOKUP / INDEX-MATCH</span>
+            <span class="pill">SUMIFS</span>
+            <span class="pill">FILTER / UNIQUE / SORT</span>
+            <span class="pill">Data Analysis ToolPak</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Reporting &amp; Econometrics</h3>
+          <div class="pill-list">
+            <span class="pill pill-primary">Interactive Dashboards</span>
+            <span class="pill">Slicers &amp; Timelines</span>
+            <span class="pill">PivotCharts</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">SPSS &amp; EViews</span>
+            <span class="pill">SQL (MySQL)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" style="background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Featured Work</span>
+        <h2>Data Analytics Case Studies</h2>
+        <p>Each project includes the business problem, technical architecture, analytical findings, and downloadable Excel workbooks so you can inspect the queries, data models, and formulas directly.</p>
+      </div>
+
+      <div class="projects-stack">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Project 01 · Big Data &amp; Star Schema BI</span>
+              <h3>Multi-Year Sales Performance &amp; Regional Analytics (1.62M+ Rows)</h3>
+            </div>
+          </div>
+
+          <div class="project-tools">
+            <span class="pill pill-primary">Power Query (M)</span>
+            <span class="pill pill-primary">Power Pivot &amp; DAX</span>
+            <span class="pill">Star Schema Modeling</span>
+            <span class="pill">PivotCharts, Slicers &amp; Timeline</span>
+          </div>
+
+          <div class="project-kpis">
+            <div class="pkpi">
+              <strong>$51.34B</strong>
+              <span>Total Revenue (2015–2017)</span>
+            </div>
+            <div class="pkpi">
+              <strong>1,624,039</strong>
+              <span>Transactions Modeled</span>
+            </div>
+            <div class="pkpi">
+              <strong>+38.98%</strong>
+              <span>YoY Revenue Growth</span>
+            </div>
+            <div class="pkpi">
+              <strong>59.20%</strong>
+              <span>Ford &amp; Chevy Share</span>
+            </div>
+          </div>
+
+          <!-- Two-Column Image Showcase -->
+          <div class="media-grid-2">
+            <div class="media-frame" onclick="openLightbox('images/sales-dashboard.png', 'Executive Dashboard — 1.62M+ Transactions')">
+              <img src="images/sales-dashboard.png" alt="Multi-Year Sales Performance Executive Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="media-fallback">
+                <strong>Executive Dashboard Preview</strong>
+                <span>Upload screenshot to <code>images/sales-dashboard.png</code></span>
+              </div>
+              <div class="media-caption">
+                <span>Executive Dashboard View</span>
+                <span>Click to zoom &#128269;</span>
+              </div>
+            </div>
+
+            <div class="media-frame" onclick="openLightbox('images/sales-star-schema.png', 'Power Pivot Star Schema Architecture')">
+              <img src="images/sales-star-schema.png" alt="Power Pivot Star Schema Diagram View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="media-fallback">
+                <strong>Star Schema Diagram Preview</strong>
+                <span>Upload screenshot to <code>images/sales-star-schema.png</code></span>
+              </div>
+              <div class="media-caption">
+                <span>Power Pivot Star Schema</span>
+                <span>Click to zoom &#128269;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>Business Problem &amp; Approach</h4>
+              <p>
+                <strong>Business Problem:</strong> Multi-year automotive sales extracts arrived as separate tab-delimited text (<code>.txt</code>) files exceeding Excel&rsquo;s 1,048,576-row worksheet limit, containing repeated header rows and unstandardized text keys that prevented unified executive reporting.
+              </p>
+              <ul>
+                <li><strong>Automated Folder ETL:</strong> Built a Power Query ingestion pipeline combining annual <code>.txt</code> files, filtering out duplicate header rows, standardizing manager keys with <code>Trim</code> and <code>Clean</code> to eliminate orphaned joins, and loading connection-only directly into the Data Model.</li>
+                <li><strong>4-Table Star Schema:</strong> Connected central <code>Fact_Sales</code> (1.62M+ rows) via one-to-many relationships to <code>Dim_Date</code>, <code>Dim_Product</code>, and <code>Dim_Manager</code>, alongside an <em>Overview &amp; Architecture</em> documentation tab.</li>
+                <li><strong>Explicit DAX Measures:</strong> Authored six reusable measures (<code>Total Revenue</code>, <code>Total Transactions</code>, <code>Avg Revenue per Sale</code>, <code>Prior Year Revenue</code>, <code>YoY Revenue Growth %</code>, and <code>% of All Regions</code>) wired to synchronized Region, Product, and Date timeline filters.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h4>Key Analytical Findings</h4>
+              <ul>
+                <li><strong>Enterprise Revenue Scale:</strong> Processed <strong>$51.34B</strong> in total revenue across <strong>1,624,039 transactions</strong> (<strong>$31,609.86</strong> average revenue per sale) from 2015 to 2017, recording <strong>38.98%</strong> year-over-year revenue growth.</li>
+                <li><strong>Brand Concentration:</strong> Domestic vehicles drove nearly three-fifths of total volume&mdash;<strong>Ford ($16.02B)</strong> and <strong>Chevy ($14.38B)</strong> accounted for <strong>59.20%</strong> of sales, outpacing <strong>Honda ($10.56B)</strong> and <strong>Toyota ($10.39B)</strong>.</li>
+                <li><strong>Global Regional Parity:</strong> Revenue distributed evenly across all 15 global regions (<strong>6.62%&ndash;6.69%</strong> share per market, led by <strong>USA West</strong> at <strong>$3.43B</strong>).</li>
+                <li><strong>Predictable Seasonality:</strong> Monthly trend analysis revealed a recurring <strong>February revenue trough</strong> followed by an immediate March rebound across every year.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <span class="file-note">File: Multi-Year_Sales_Star_Schema_Dashboard.xlsx</span>
+            <div class="footer-buttons">
+              <a href="files/Multi-Year_Sales_Star_Schema_Dashboard.xlsx" download class="btn btn-primary">&#128229; Download Workbook (.xlsx)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Project 02 · Data Cleaning &amp; KPI Reporting</span>
+              <h3>Café Sales Data Cleaning &amp; Interactive KPI Dashboard</h3>
+            </div>
+          </div>
+
+          <div class="project-tools">
+            <span class="pill pill-primary">Power Query</span>
+            <span class="pill">Data Validation</span>
+            <span class="pill">PivotTables</span>
+            <span class="pill">PivotCharts &amp; Slicers</span>
+          </div>
+
+          <div class="project-kpis">
+            <div class="pkpi">
+              <strong>$82,099</strong>
+              <span>Verified Total Revenue</span>
+            </div>
+            <div class="pkpi">
+              <strong>28,834</strong>
+              <span>Total Units Sold</span>
+            </div>
+            <div class="pkpi">
+              <strong>$9.12</strong>
+              <span>Average Order Value</span>
+            </div>
+            <div class="pkpi">
+              <strong>9,006</strong>
+              <span>Complete Records</span>
+            </div>
+          </div>
+
+          <div class="media-grid-1">
+            <div class="media-frame" onclick="openLightbox('images/cafe-dashboard.png', 'Café Sales Record Analysis Dashboard')">
+              <img src="images/cafe-dashboard.png" alt="Café Sales Data Cleaning and KPI Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="media-fallback">
+                <strong>Café Sales Dashboard Preview</strong>
+                <span>Upload screenshot to <code>images/cafe-dashboard.png</code></span>
+              </div>
+              <div class="media-caption">
+                <span>Café Sales Record Analysis Dashboard</span>
+                <span>Click to zoom &#128269;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>Business Problem &amp; Approach</h4>
+              <p>
+                <strong>Business Problem:</strong> A café&rsquo;s 10,000-row POS export contained <code>ERROR</code> and <code>UNKNOWN</code> text strings inside numeric columns, missing transaction totals, and unstandardized data types that blocked revenue and product-mix reporting.
+              </p>
+              <ul>
+                <li><strong>Non-Destructive ETL &amp; Audit Log:</strong> Built a Power Query workflow preserving the raw <code>dirty_cafe_sales</code> table alongside <code>Clean Cafe Sales Table</code> and a formal Data Quality Log documenting every transformation rule and row count.</li>
+                <li><strong>Mathematical Triangulation:</strong> Replaced text placeholders with <code>null</code>, cast proper numeric and date types, and reconstructed missing <em>Total Spent</em>, <em>Quantity</em>, and <em>Price Per Unit</em> fields across <strong>9,006</strong> complete revenue records while keeping unrecoverable channel gaps transparent as <code>Unknown</code>.</li>
+                <li><strong>Connected Visual Reporting:</strong> Built four linked PivotTables with interactive slicers and charts tracking revenue by menu item, sales channel, payment method, and monthly performance.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h4>Key Analytical Findings</h4>
+              <ul>
+                <li><strong>Revenue &amp; Seasonality:</strong> Verified <strong>$82,099</strong> in total revenue across <strong>28,834 units sold</strong> (<strong>$9.12</strong> average order value), with <strong>$78,223 (95.3%)</strong> tied to verified 2023 dates peaking in <strong>June ($6,798)</strong> and <strong>October ($6,665)</strong>.</li>
+                <li><strong>Core Menu Drivers:</strong> <strong>Salad ($15,600 | 19.0% share)</strong>, <strong>Sandwich ($12,296 | 15.0%)</strong>, and <strong>Smoothie ($12,132 | 14.8%)</strong> generate nearly half (<strong>48.8%</strong>) of total café revenue.</li>
+                <li><strong>Channel &amp; Payment Balance:</strong> <strong>In-store ($25,107)</strong> and <strong>Takeaway ($24,354)</strong> sales split nearly evenly among recorded channels, while <strong>Digital Wallet ($18,909)</strong>, <strong>Cash ($18,835)</strong>, and <strong>Credit Card ($18,797)</strong> show balanced customer adoption.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <span class="file-note">File: Cleaned Cafe sales data.xlsx</span>
+            <div class="footer-buttons">
+              <a href="https://1drv.ms/x/c/45db09ea4f5c53b0/IQBcZeK6H215RZM3C2vP6XI8AdNOk8ByoTaCHBQiHwCwrh8?e=107Yyx" target="_blank" rel="noopener" class="btn btn-outline">&#128279; View on OneDrive</a>
+              <a href="files/Cleaned Cafe sales data.xlsx" download class="btn btn-primary">&#128229; Download Workbook (.xlsx)</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Background</span>
+        <h2>About Me</h2>
+      </div>
+
+      <div class="about-card">
+        <div class="about-copy">
+          <p>I turn messy numbers into decisions people can act on.</p>
+          <p>
+            I'm <strong>Chibuikem Bielonwu Michael</strong>, an Economics student at Anchor University Lagos with a <strong>4.77/5.00 CGPA</strong>, and the economic lead and data analyst at <strong>Euphoriom</strong>, an e-commerce startup. My training in economics means I don't just report what the data says&mdash;I ask why it's happening and what to do about it.
+          </p>
+          <p>
+            My toolkit spans <strong>Excel (Power Query, Power Pivot &amp; DAX)</strong>, <strong>Power BI</strong>, <strong>SPSS</strong>, and <strong>EViews</strong>. I've delivered full SPSS analyses with hypothesis testing and a complete Chapter 4 write-up for a client's research thesis. I'm also a certified Data Analytics and Visualization graduate, and as President of my Economics Students' Association, I know how to explain findings clearly to people who aren't analysts.
+          </p>
+          <p>
+            I'm continuously sharpening my edge: expanding into <strong>SQL</strong>, automating analytical workflows, and building my portfolio on complex, multi-table business datasets.
+          </p>
+        </div>
+
+        <div class="credentials-list">
+          <div class="cred-item">
+            <strong>Economic Lead &amp; Data Analyst</strong>
+            <span>Euphoriom (E-Commerce Startup)</span>
+          </div>
+          <div class="cred-item">
+            <strong>B.Sc. Economics (4.77 / 5.00 CGPA)</strong>
+            <span>Anchor University Lagos</span>
+          </div>
+          <div class="cred-item">
+            <strong>President, Economics Students' Association</strong>
+            <span>Executive Leadership &amp; Stakeholder Communication</span>
+          </div>
+          <div class="cred-item">
+            <strong>Certified Data Analytics &amp; Visualization Graduate</strong>
+            <span>Quantitative Research, SPSS &amp; BI Reporting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" style="padding-top: 12px;">
+    <div class="container">
+      <div class="contact-banner">
+        <div>
+          <h2>Let's work together.</h2>
+          <p>If you need clean data, automated Excel models, clear dashboards, and insight you can trust, reach out directly via email or WhatsApp.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:chibuikembielonwu@gmail.com" class="contact-btn">
+            <span>&#9993; chibuikembielonwu@gmail.com</span>
+            <span class="tag">Email</span>
+          </a>
+          <button type="button" class="contact-btn" id="copyEmailBtn">
+            <span id="copyEmailText">&#128203; Copy Email Address</span>
+            <span class="tag">Copy</span>
+          </button>
+          <a href="https://wa.me/2348137601768" target="_blank" rel="noopener" class="contact-btn">
+            <span>&#128172; +234 813 760 1768</span>
+            <span class="tag">WhatsApp</span>
+          </a>
+          <a href="https://wa.me/2348104359876" target="_blank" rel="noopener" class="contact-btn">
+            <span>&#128172; +234 810 435 9876</span>
+            <span class="tag">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Chibuikem Bielonwu Michael &middot; Excel &amp; Business Intelligence Portfolio
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Expanded Preview" onclick="event.stopPropagation()" />
+    <div class="lightbox-bar" onclick="event.stopPropagation()">
+      <span id="lightboxCaption"></span>
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">Close &times;</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailText = document.getElementById('copyEmailText');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('chibuikembielonwu@gmail.com').then(() => {
+        copyEmailText.textContent = '✓ Copied to Clipboard!';
+        setTimeout(() => {
+          copyEmailText.innerHTML = '&#128203; Copy Email Address';
+        }, 2200);
+      });
+    });
+
+    // Lightbox Functions
+    function openLightbox(src, caption) {
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
